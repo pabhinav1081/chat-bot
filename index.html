@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chat box</title>
+    <style>
+      .button{
+        background-color: rgb(12, 75, 54);
+        color: white;
+        padding: 10px 12px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        font-size: 15px;
+        cursor: pointer;
+
+
+      }
+      .input{   
+        border-radius: 5px;
+        padding: 10px;
+        font-size: large;
+        border-width: 1px;
+        flex-grow: 1;
+
+      }
+      .fragment{
+        display: flex;
+      
+      }
+      .app{
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function ChatInput() {
+        const [inputText,setInputText] =React.useState('');
+        function saveInputText(event){ 
+          setInputText(event.target.value);
+
+
+        }
+        function sendM(){
+          console.log(inputText);
+
+        }
+        return (
+          <div className="fragment">
+            <input 
+            className="input"
+              placeholder="send the message"
+              size="30"
+              onChange={saveInputText}
+            />
+            <button onClick={sendM}
+            className="button">submit</button>
+          </div>
+        );
+      }
+
+      function ChatMessage({ message, sender }) {
+        return (
+          <div>
+            <img src="images.jpeg" width="50" />
+            {message}
+          </div>
+        );
+      }
+
+      function Xah() {
+        const [chatMessages, setChatMessages] = React.useState([
+          {
+            message: 'hello chatbot',
+            sender: 'user',
+            id: '1d'
+          },
+          {
+            message: 'hello how can i help you',
+            sender: 'robot',
+            id: '2d'
+          },
+          {
+            message: 'can you get me todays date',
+            sender: 'user',
+            id: '3d'
+          },
+          {
+            message: 'this is today date',
+            sender: 'robot',
+            id: '4d'
+          }
+        ]);
+
+        function sendMessage() {
+          setChatMessages([
+            ...chatMessages,
+            {
+              message: "test",
+              sender: "user",
+              id: crypto.randomUUID()
+            }
+          ]);
+        }
+
+        return (
+          <>
+            <button onClick={sendMessage}>send button</button>
+            {chatMessages.map((chatMessage) => (
+              <ChatMessage
+                key={chatMessage.id}
+                message={chatMessage.message}
+                sender={chatMessage.sender}
+              />
+            ))}
+          </>
+        );
+      }
+
+      function Application() {
+        return (
+          <div className="app">
+            <ChatInput />
+            <Xah />
+          </div>
+        );
+      }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<Application />);
+    </script>
+  </body>
+</html>
